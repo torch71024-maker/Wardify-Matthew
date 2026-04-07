@@ -3839,7 +3839,7 @@ const KEYWORD_TO_CHAPTER = (()=>{
   return result;
 })();
 
-// For each verse, how many words must be shown before it becomes unique among all of John?
+// For each verse, how many words must be shown before it becomes unique among all of Matthew?
 // = (longest prefix shared with any other verse) + 1
 const VERSE_UNIQUE_PREFIX = (()=>{
   const result = {};
@@ -3867,7 +3867,7 @@ const VERSE_UNIQUE_PREFIX = (()=>{
 
 const STOP = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','is','are','was','were','be','been','being','have','has','had','do','does','did','will','would','could','should','may','might','shall','can','not','no','nor','so','yet','both','either','neither','than','as','if','he','she','it','we','you','they','i','me','him','her','us','them','my','your','his','its','our','their','this','that','these','those','who','which','what','when','where','how','all','any','each','more','most','other','such','only','same','too','very','from','by','about','into','through','before','after','above','below','between','out','off','over','under','again','then','once','here','there','why','up','down','am','just','because','while','although','though','since','even','also','now','still','already','always','never','often','some','many','much','said','say','says','than','those']);
 
-// ── Unique N-gram phrases (unique across ALL of John; no component word is itself a keyword) ──
+// ── Unique N-gram phrases (unique across ALL of Matthew; no component word is itself a keyword) ──
 // Must be defined AFTER STOP and KEY_WORDS
 function buildPhraseMap(n){
   const map={};
@@ -4277,7 +4277,7 @@ function KeywordQuiz({ onBack }) {
             </button>
           </div>
           <div style={{textAlign:'center',fontSize:'.75rem',fontStyle:'italic',color:'var(--c-vmuted)',lineHeight:1.6}}>
-            {phraseMode===null && 'Words unique to one verse in all of John · phrases excluded'}
+            {phraseMode===null && 'Words unique to one verse in all of Matthew · phrases excluded'}
             {phraseMode==='2' && '2-word sequences unique to one verse · not containing any keyword'}
             {phraseMode==='3' && '3-word sequences unique to one verse · not containing any keyword'}
           </div>
@@ -4314,9 +4314,9 @@ function KeywordQuiz({ onBack }) {
         </div>
 
         <div className="footer-note" style={{marginTop:'2rem'}}>
-          {phraseMode===null && 'Keywords appear in only one verse across the entire book of John'}
-          {phraseMode==='2' && '2-word key phrases: unique across John, no word is itself a keyword'}
-          {phraseMode==='3' && '3-word key phrases: unique across John, no word is itself a keyword'}
+          {phraseMode===null && 'Keywords appear in only one verse across the entire book of Matthew'}
+          {phraseMode==='2' && '2-word key phrases: unique across Matthew, no word is itself a keyword'}
+          {phraseMode==='3' && '3-word key phrases: unique across Matthew, no word is itself a keyword'}
         </div>
       </div>
     );
@@ -4352,13 +4352,13 @@ function KeywordQuiz({ onBack }) {
         const map=phraseMode==='2'?buildPhraseMap(2):buildPhraseMap(3);
         // find verse
         const entry=map[item];
-        return entry?`John ${ch} · v.${entry.v}`:`John ${ch}`;
+        return entry?`Matthew ${ch} · v.${entry.v}`:`Matthew ${ch}`;
       }
       // keyword
       const verse=CHAPTERS_DATA.find(c=>c.ch===ch)?.verses.find(v=>
         v.t.split(/\s+/).some(w=>w.replace(/[^a-zA-Z]/g,'').toLowerCase()===item)
       );
-      return verse?`John ${ch} · v.${verse.v}`:`John ${ch}`;
+      return verse?`Matthew ${ch} · v.${verse.v}`:`Matthew ${ch}`;
     }
 
     return (
@@ -5035,7 +5035,7 @@ function ChapterStudyPage({ onBack }) {
                     {verse.t}
                   </div>
                   <div style={{marginTop:'.5rem',fontFamily:'Cinzel,serif',fontSize:'.6rem',letterSpacing:'.08em',color:'rgba(180,160,220,.35)',textAlign:'right'}}>
-                    John {selectedCh}:{verse.v}
+                    Matthew {selectedCh}:{verse.v}
                   </div>
                 </div>
               );
@@ -5529,7 +5529,7 @@ function RefMatchPage({ onBack, initialCustomVerses }) {
             </div>
             {direction==='refFromVerse'
               ? <div style={{fontSize:'1.05rem',lineHeight:1.9,color:'#e0d8f8',fontStyle:'italic'}}>"{current.t}"</div>
-              : <div style={{fontFamily:'Cinzel,serif',fontSize:'1.75rem',letterSpacing:'.1em',color:'#c4a8ff',textAlign:'center',padding:'.4rem 0'}}>John {current.ch}:{current.v}</div>
+              : <div style={{fontFamily:'Cinzel,serif',fontSize:'1.75rem',letterSpacing:'.1em',color:'#c4a8ff',textAlign:'center',padding:'.4rem 0'}}>Matthew {current.ch}:{current.v}</div>
             }
           </div>
 
@@ -5548,7 +5548,7 @@ function RefMatchPage({ onBack, initialCustomVerses }) {
                 <button key={i} disabled={answered} onClick={()=>!answered&&handlePick(ansVal)}
                   style={{textAlign:'left',padding:direction==='verseFromRef'?'.85rem 1.1rem':'.65rem 1.1rem',borderRadius:10,border:`1px solid ${bdr}`,background:bg,color:col,cursor:answered?'default':'pointer',transition:'all .14s',fontFamily:"'Crimson Pro',serif",lineHeight:1.7}}>
                   {direction==='refFromVerse'
-                    ? <span style={{fontFamily:'Cinzel,serif',fontSize:'.92rem',letterSpacing:'.05em'}}>John {ch.ch}:{ch.v}</span>
+                    ? <span style={{fontFamily:'Cinzel,serif',fontSize:'.92rem',letterSpacing:'.05em'}}>Matthew {ch.ch}:{ch.v}</span>
                     : <span style={{fontStyle:'italic',fontSize:'1rem'}}>"{ch.t}"</span>
                   }
                   {answered&&isCorr&&<span style={{float:'right',fontSize:'.8rem'}}>✓</span>}
@@ -5561,7 +5561,7 @@ function RefMatchPage({ onBack, initialCustomVerses }) {
           {answered&&(
             <div style={{textAlign:'center',marginTop:'.75rem',fontFamily:'Cinzel,serif',fontSize:'.73rem',
               color:history[history.length-1]?.correct?'#44cc66':isTimeout?'#cc9944':'#cc4444'}}>
-              {history[history.length-1]?.correct?'✦ Correct!':isTimeout?`Time's up — John ${current.ch}:${current.v}`:`Correct: John ${current.ch}:${current.v}`}
+              {history[history.length-1]?.correct?'✦ Correct!':isTimeout?`Time's up — Matthew ${current.ch}:${current.v}`:`Correct: Matthew ${current.ch}:${current.v}`}
             </div>
           )}
           {answered&&(
@@ -5606,7 +5606,7 @@ function RefMatchPage({ onBack, initialCustomVerses }) {
             <div key={i} style={{...dc,padding:'.55rem .9rem',display:'flex',gap:'.6rem',alignItems:'flex-start'}}>
               <span style={{fontFamily:'Cinzel,serif',fontSize:'.68rem',color:h.correct?'#44cc66':'#cc4444',minWidth:'1.2rem'}}>{h.correct?'✓':'✗'}</span>
               <div style={{flex:1,minWidth:0}}>
-                <span style={{fontFamily:'Cinzel,serif',fontSize:'.7rem',color:'rgba(160,120,255,0.7)',marginRight:'.5rem'}}>John {h.ch}:{h.v}</span>
+                <span style={{fontFamily:'Cinzel,serif',fontSize:'.7rem',color:'rgba(160,120,255,0.7)',marginRight:'.5rem'}}>Matthew {h.ch}:{h.v}</span>
                 <span style={{fontSize:'.8rem',color:'rgba(200,195,215,0.7)',fontStyle:'italic'}}>{h.t.length>75?h.t.slice(0,75)+'…':h.t}</span>
               </div>
             </div>
@@ -7261,7 +7261,7 @@ function SituationQuotationsPage({ onBack }){
       speaker,
       context: text,
       fullQuote,
-      ref: `John ${ch}:${verse.v}`,
+      ref: `Matthew ${ch}:${verse.v}`,
       ch,
       v: verse.v,
     }];
@@ -7600,7 +7600,7 @@ function AnswerJudgeMaterialPage({ onBack }){
     const normalize = s => s.replace(/[-–—"'"'.,;:!?(){}\[\]\/\\]/g, ' ');
     const refs = [];
     CHAPTERS_DATA.forEach(cd => cd.verses.forEach(vv => {
-      if(wordRe.test(normalize(vv.t))) refs.push(`John ${cd.ch}:${vv.v}`);
+      if(wordRe.test(normalize(vv.t))) refs.push(`Matthew ${cd.ch}:${vv.v}`);
     }));
     setSearchRefs(refs);
   }
@@ -7691,7 +7691,7 @@ function AnswerJudgeMaterialPage({ onBack }){
         fontFamily:"'Cinzel',serif", fontSize:'.7rem', color:'var(--c-muted)',
         background:'var(--c-sel)', padding:'.3rem .8rem', borderRadius:20,
         border:'1px solid var(--c-border)', pointerEvents:'none'}}>
-        John {ajCh}:{ajVerse}
+        Matthew {ajCh}:{ajVerse}
       </div>
 
       {/* Scrollable verse list */}
@@ -7855,8 +7855,8 @@ function MoreToolsPage({ onBack, onKeywords, onStudy, onRefMatch, onDrag, onSect
     { icon:'🧺', name:'Drag Study Game', desc:'Sort keywords, phrases & jump points into chapter baskets', action: onDrag },
     { icon:'🧭', name:'Section Locator', desc:'Match section headings to chapters — or flip it around', action: onSectionLocator },
     { icon:'odd', name:'Odd One Out', desc:'Three from one chapter, one from another — spot the intruder', action: onOddOneOut },
-    { icon:'🌱', name:'Situation Quotations', desc:'What was the unique start of each spoken word in John?', action: onSituationQuotations },
-    { icon:'⚖️', name:'Answer Judge Material', desc:'Navigate John by chapter and verse — glowing context reader', action: onAnswerJudge },
+    { icon:'🌱', name:'Situation Quotations', desc:'What was the unique start of each spoken word in Matthew?', action: onSituationQuotations },
+    { icon:'⚖️', name:'Answer Judge Material', desc:'Navigate Matthew by chapter and verse — glowing context reader', action: onAnswerJudge },
   ];
 
   return (
@@ -8165,7 +8165,7 @@ function App({ onScore }){
 
         {level===null
           ? <div className="level-desc" style={{marginBottom:'.8rem',display:'flex',alignItems:'center',justifyContent:'center',gap:'.8rem',flexWrap:'wrap'}}>
-              <span>Reading mode · <span style={{color:'var(--c-title)',fontWeight:700}}>Bold words</span> appear in only one verse anywhere in John</span>
+              <span>Reading mode · <span style={{color:'var(--c-title)',fontWeight:700}}>Bold words</span> appear in only one verse anywhere in Matthew</span>
               <label className={'mode-toggle'+(showJump?' mode-on':'')} style={{fontSize:'.68rem',padding:'.28rem .8rem .28rem .6rem'}}>
                 <input type="checkbox" checked={showJump} onChange={()=>setShowJump(v=>!v)}/>
                 <span className="mode-icon" style={{fontSize:'.8rem'}}>/</span> Jump marks
@@ -8231,7 +8231,7 @@ function App({ onScore }){
         </>}
       </>}
 
-      <div className="footer-note">New International Version · Bold words are unique to one verse in John</div>
+      <div className="footer-note">New International Version · Bold words are unique to one verse in Matthew</div>
     </div>
   );
 }
